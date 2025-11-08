@@ -6,12 +6,15 @@ use App\Application\UseCases\Todo\Dto\CreateTodoParams;
 use App\Application\UseCases\Todo\Exceptions\FailedCreateTodoException;
 use App\Domain\Repositories\Exceptions\FailedSaveTodoException;
 use App\Domain\Repositories\TodoRepositoryInterface;
+use App\Domain\Todo\Enums\Actions;
 use App\Models\Todo;
+use Psr\Log\LoggerInterface;
 
 class CreateTodo
 {
     public function __construct(
         private readonly TodoRepositoryInterface $todoRepository,
+        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -28,8 +31,29 @@ class CreateTodo
         try {
             $this->todoRepository->save($todo);
         } catch (FailedSaveTodoException $e) {
-            throw new FailedCreateTodoException(previous: $e);
+            $this->logger->error(
+                message: 'Failed create todo',
+                context: [
+                    'action' => Actions::Create,
+                    'params' => [
+                        'user_id' => $params->userId,
+                        'title' => $params->title,
+                        'is_completed' => $params->isCompleted,
+                    ],
+                    'exception' => $e,
+                ],
+            );
+
+            throw new FailedCreateTodoException(
+                message: 'Failed create todo',
+                previous: $e,
+            );
         }
+
+        $this->logger->info(
+            message: 'Todo create success',
+            context: ['id' => $todo->id, 'action' => Actions::Create],
+        );
 
         return $todo;
     }
