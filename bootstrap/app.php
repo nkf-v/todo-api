@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -30,22 +29,28 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        // TODO подумать что с этим делать
-        $exceptions->render(function (UnauthorizedHttpException $exception, Request $request) {
-            if ($request->is('api/*')) {
-                return response()->json([
-                    'data' => null,
-                    'message' => 'Неавторизован',
-                ], $exception->getStatusCode());
-            }
-        });
-
         $exceptions->render(function (NotFoundHttpException $exception, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([
                     'data' => null,
                     'message' => 'Задача не найдена',
                 ], $exception->getStatusCode());
+            }
+        });
+
+        $exceptions->render(function (Throwable $exception, Request $request) {
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'data' => null,
+                    'message' => 'Ошибка на стороне сервиса',
+                    'exception' => [
+                        'message' => $exception->getMessage(),
+                        'code' => $exception->getCode(),
+                        'file' => $exception->getFile(),
+                        'line' => $exception->getLine(),
+                        'trace' => $exception->getTraceAsString(),
+                    ],
+                ], Response::HTTP_INTERNAL_SERVER_ERROR);
             }
         });
     })->create();
