@@ -9,11 +9,7 @@ use App\Application\UseCases\Todo\Dto\DeleteTodoParams;
 use App\Application\UseCases\Todo\Dto\GetTodoParams;
 use App\Application\UseCases\Todo\Dto\TodoListParams;
 use App\Application\UseCases\Todo\Dto\UpdateTodoParams;
-use App\Application\UseCases\Todo\Exceptions\FailedCreateTodoException;
-use App\Application\UseCases\Todo\Exceptions\FailedDeleteTodoException;
-use App\Application\UseCases\Todo\Exceptions\FailedUpdateTodoException;
 use App\Application\UseCases\Todo\Exceptions\NotFoundTodoException;
-use App\Application\UseCases\Todo\Exceptions\NothingUpdateTodoException;
 use App\Application\UseCases\Todo\GetTodo;
 use App\Application\UseCases\Todo\GetTodoList;
 use App\Application\UseCases\Todo\UpdateTodo;
@@ -24,7 +20,6 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
 class TodoController extends Controller
 {
@@ -58,15 +53,11 @@ class TodoController extends Controller
             throw new ValidationException($validator);
         }
 
-        try {
-            $todo = $createTodo->execute(new CreateTodoParams(
-                userId: $userId,
-                title: (string)$request->json('title'),
-                isCompleted: (bool)$request->json('is_completed', false),
-            ));
-        } catch (FailedCreateTodoException $e) {
-            throw new UnprocessableEntityHttpException(previous: $e);
-        }
+        $todo = $createTodo->execute(new CreateTodoParams(
+            userId: $userId,
+            title: (string)$request->json('title'),
+            isCompleted: (bool)$request->json('is_completed', false),
+        ));
 
         return response()->json([
             'data' => new TodoResource($todo),
@@ -116,8 +107,6 @@ class TodoController extends Controller
             ));
         } catch (NotFoundTodoException $e) {
             throw new NotFoundHttpException(previous: $e);
-        } catch (NothingUpdateTodoException | FailedUpdateTodoException $e) {
-            throw new UnprocessableEntityHttpException(previous: $e);
         }
 
         return response()->json([
@@ -137,8 +126,6 @@ class TodoController extends Controller
             ));
         } catch (NotFoundTodoException $e) {
             throw new NotFoundHttpException(previous: $e);
-        } catch (FailedDeleteTodoException $e) {
-            throw new UnprocessableEntityHttpException(previous: $e);
         }
 
         return response()->json([
