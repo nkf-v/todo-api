@@ -9,13 +9,16 @@ use App\Application\UseCases\Todo\Exceptions\NotFoundTodoException;
 use App\Application\UseCases\Todo\Exceptions\NothingUpdateTodoException;
 use App\Domain\Repositories\Exceptions\FailedSaveTodoException;
 use App\Domain\Repositories\TodoRepositoryInterface;
+use App\Domain\Todo\Enums\Actions;
 use App\Models\Todo;
+use Psr\Log\LoggerInterface;
 
 class UpdateTodo
 {
     public function __construct(
         private readonly TodoRepositoryInterface $repository,
         private readonly GetTodo $getTodo,
+        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -27,7 +30,19 @@ class UpdateTodo
     public function execute(UpdateTodoParams $params): Todo
     {
         if ($params->title == null && $params->isCompleted === null) {
-            // TODO logs
+            $this->logger->warning(
+                message: 'Nothing update to todo',
+                context: [
+                    'action' => Actions::Update,
+                    'params' => [
+                        'id' => $params->id,
+                        'user_id' => $params->userId,
+                        'title' => $params->title,
+                        'is_completed' => $params->isCompleted,
+                    ],
+                ],
+            );
+
             throw new NothingUpdateTodoException();
         }
 
@@ -47,9 +62,30 @@ class UpdateTodo
         try {
             $this->repository->save($todo);
         } catch (FailedSaveTodoException $e) {
-            // TODO logs
-            throw new FailedUpdateTodoException(previous: $e);
+            $this->logger->error(
+                message: 'Failed update todo',
+                context: [
+                    'action' => Actions::Update,
+                    'params' => [
+                        'id' => $params->id,
+                        'user_id' => $params->userId,
+                        'title' => $params->title,
+                        'is_completed' => $params->isCompleted,
+                    ],
+                    'exception' => $e,
+                ],
+            );
+
+            throw new FailedUpdateTodoException(
+                message: 'Failed update todo',
+                previous: $e,
+            );
         }
+
+        $this->logger->info(
+            message: 'Todo update success',
+            context: ['id' => $todo->id, 'action' => Actions::Update],
+        );
 
         return $todo;
     }
