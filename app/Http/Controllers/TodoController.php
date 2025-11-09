@@ -2,33 +2,67 @@
 
 namespace App\Http\Controllers;
 
+use App\Application\Queries\Enums\DeadlineValues;
+use App\Application\Queries\Enums\OrderValues;
+use App\Application\Queries\Enums\SortValues;
+use App\Application\Queries\Enums\StatusValues;
+use App\Application\UseCases\Todo\CompleteUpdateTodo;
 use App\Application\UseCases\Todo\CreateTodo;
 use App\Application\UseCases\Todo\DeleteTodo;
+use App\Application\UseCases\Todo\Dto\CompleteUpdateTodoParams;
 use App\Application\UseCases\Todo\Dto\CreateTodoParams;
 use App\Application\UseCases\Todo\Dto\DeleteTodoParams;
 use App\Application\UseCases\Todo\Dto\GetTodoParams;
-use App\Application\UseCases\Todo\Dto\TodoListParams;
+use App\Application\UseCases\Todo\Dto\GetTodoListParams;
 use App\Application\UseCases\Todo\Dto\UpdateTodoParams;
 use App\Application\UseCases\Todo\Exceptions\NotFoundTodoException;
 use App\Application\UseCases\Todo\GetTodo;
 use App\Application\UseCases\Todo\GetTodoList;
 use App\Application\UseCases\Todo\UpdateTodo;
+use App\Domain\Todo\Enums\Priority;
+use App\Http\Requests\CompleteUpdateTodoRequest;
+use App\Http\Requests\GetTodoListRequest;
+use App\Http\Requests\StoreTodoRequest;
+use App\Http\Requests\UpdateTodoRequest;
 use App\Http\Resources\TodoResource;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class TodoController extends Controller
 {
-    public function index(Request $request, GetTodoList $getTodoList): JsonResponse
+    public function index(GetTodoListRequest $request, GetTodoList $getTodoList): JsonResponse
     {
         $userId = $request->user()->id;
 
-        $totoList = $getTodoList->execute(new TodoListParams(
+        $priorityStr = trim($request->priority ?? '');
+
+        $priority = [];
+        if ($priorityStr !== '') {
+            $priority = array_map(fn (string $value): Priority => Priority::from($value), explode(',', $priorityStr));
+        }
+
+        $search = trim($request->search ?? '');
+        if ($search === '') {
+            $search = null;
+        }
+
+        $sorts = $request->sort ?? [];
+        $sorts = array_map(fn (string $value): SortValues => SortValues::from($value), $sorts);
+
+        $orders = $request->order ?? [];
+        $orders = array_map(fn (string $value): OrderValues => OrderValues::from($value), $orders);
+
+        $totoList = $getTodoList->execute(new GetTodoListParams(
             userId: $userId,
+            status: StatusValues::tryFrom($request->status ?? ''),
+            priority: $priority,
+            deadline: DeadlineValues::tryFrom($request->deadline ?? ''),
+            search: $search,
+            sorts: $sorts,
+            orders: $orders,
         ));
 
         return response()->json([
@@ -37,26 +71,22 @@ class TodoController extends Controller
         ]);
     }
 
-    public function store(Request $request, CreateTodo $createTodo): JsonResponse
+    public function store(StoreTodoRequest $request, CreateTodo $createTodo): JsonResponse
     {
         $userId = $request->user()->id;
 
-        $validator = Validator::make($request->only([
-            'title',
-            'is_completed',
-        ]), [
-            'title' => ['required', 'string', 'max:255'],
-            'is_completed' => ['boolean'],
-        ]);
+        $validated = $request->validated();
 
-        if ($validator->fails()) {
-            throw new ValidationException($validator);
-        }
+        $deadline = $validated['deadline'];
+        $deadline = $deadline === null ? null : new CarbonImmutable($deadline);
 
         $todo = $createTodo->execute(new CreateTodoParams(
             userId: $userId,
-            title: (string)$request->json('title'),
-            isCompleted: (bool)$request->json('is_completed', false),
+            title: $validated['title'],
+            isCompleted: $validated['is_completed'] ?? false,
+            description: $validated['description'] ?? null,
+            priority: Priority::tryFrom($validated['priority']) ?? Priority::Medium,
+            deadline: $deadline,
         ));
 
         return response()->json([
@@ -82,28 +112,56 @@ class TodoController extends Controller
         ]);
     }
 
-    public function update(string $id, Request $request, UpdateTodo $updateTodo): JsonResponse
+    public function update(string $id, UpdateTodoRequest $request, UpdateTodo $updateTodo): JsonResponse
     {
         $userId = $request->user()->id;
 
-        $validator = Validator::make($request->only([
-            'title',
-            'is_completed',
-        ]), [
-            'title' => ['string', 'max:255', 'nullable'],
-            'is_completed' => ['boolean', 'nullable'],
-        ]);
+        $validated = $request->validated();
 
-        if ($validator->fails()) {
-            throw new ValidationException($validator);
-        }
+        $deadline = $validated['deadline'] ?? null;
+        $deadline = $deadline === null ? null : new CarbonImmutable($deadline);
+
+        $priority = $validated['priority'] ?? null;
+        $priority = $priority === null ? null : Priority::from($priority);
 
         try {
             $todo = $updateTodo->execute(new UpdateTodoParams(
-                id: (int)$id,
+                id: $id,
                 userId: $userId,
                 title: $request->json('title'),
                 isCompleted: $request->json('is_completed'),
+                description: $request->json('description'),
+                priority: $priority,
+                deadline: $deadline,
+            ));
+        } catch (NotFoundTodoException $e) {
+            throw new NotFoundHttpException(previous: $e);
+        }
+
+        return response()->json([
+            'data' => new TodoResource($todo),
+            'message' => 'Задача успешно изменена'
+        ]);
+    }
+
+    public function completeUpdate(string $id, CompleteUpdateTodoRequest $request, CompleteUpdateTodo $updateTodo): JsonResponse
+    {
+        $userId = $request->user()->id;
+
+        $validated = $request->validated();
+
+        $deadline = $validated['deadline'];
+        $deadline = $deadline === null ? null : new CarbonImmutable($deadline);
+
+        try {
+            $todo = $updateTodo->execute(new CompleteUpdateTodoParams(
+                id: $id,
+                userId: $userId,
+                title: $request->json('title'),
+                isCompleted: $request->json('is_completed'),
+                description: $request->json('description'),
+                priority: Priority::from($validated['priority']),
+                deadline: $deadline,
             ));
         } catch (NotFoundTodoException $e) {
             throw new NotFoundHttpException(previous: $e);
