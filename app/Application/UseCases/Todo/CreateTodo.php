@@ -7,14 +7,16 @@ use App\Application\UseCases\Todo\Exceptions\FailedCreateTodoException;
 use App\Domain\Repositories\Exceptions\FailedSaveTodoException;
 use App\Domain\Repositories\TodoRepositoryInterface;
 use App\Domain\Todo\Enums\Actions;
+use App\Domain\Todo\Enums\Priority;
 use App\Models\Todo;
+use DateTimeInterface;
 use Psr\Log\LoggerInterface;
 
 class CreateTodo
 {
     public function __construct(
-        private readonly TodoRepositoryInterface $todoRepository,
-        private readonly LoggerInterface $logger,
+        private readonly TodoRepositoryInterface $repository,
+        private readonly LoggerInterface         $logger,
     ) {
     }
 
@@ -27,9 +29,12 @@ class CreateTodo
         $todo->title = $params->title;
         $todo->user_id = $params->userId;
         $todo->is_completed = $params->isCompleted;
+        $todo->priority = $params->priority ?? Priority::Medium;
+        $todo->description = $params->description;
+        $todo->deadline = $params->deadline;
 
         try {
-            $this->todoRepository->save($todo);
+            $this->repository->save($todo);
         } catch (FailedSaveTodoException $e) {
             $this->logger->error(
                 message: 'Failed create todo',
@@ -39,6 +44,9 @@ class CreateTodo
                         'user_id' => $params->userId,
                         'title' => $params->title,
                         'is_completed' => $params->isCompleted,
+                        'priority' => $params->priority?->value,
+                        'description' => $params->description,
+                        'deadline' => $params->deadline?->format(DateTimeInterface::ISO8601_EXPANDED),
                     ],
                     'exception' => $e,
                 ],
