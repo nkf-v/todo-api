@@ -28,12 +28,19 @@ use App\Http\Resources\TodoResource;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class TodoController extends Controller
 {
-    public function index(GetTodoListRequest $request, GetTodoList $getTodoList): JsonResponse
+    private const DEFAULT_PER_PAGE = 15;
+
+    public function index(
+        GetTodoListRequest $request,
+        GetTodoList $getTodoList,
+    ): JsonResponse
     {
         $userId = $request->user()->id;
 
@@ -55,7 +62,7 @@ class TodoController extends Controller
         $orders = $request->order ?? [];
         $orders = array_map(fn (string $value): OrderValues => OrderValues::from($value), $orders);
 
-        $totoList = $getTodoList->execute(new GetTodoListParams(
+        $todoList = $getTodoList->execute(new GetTodoListParams(
             userId: $userId,
             status: StatusValues::tryFrom($request->status ?? ''),
             priority: $priority,
@@ -65,9 +72,28 @@ class TodoController extends Controller
             orders: $orders,
         ));
 
+        $perPage = $request->per_page ?? self::DEFAULT_PER_PAGE;
+        $currentPage = Paginator::resolveCurrentPage();
+
+        $paginated = new LengthAwarePaginator(
+            $todoList->forPage($currentPage, $perPage),
+            $todoList->count(),
+            $perPage,
+            $currentPage,
+            ['path' => Paginator::resolveCurrentPath()]
+        );
+
         return response()->json([
-            'data' => TodoResource::collection($totoList),
-            'message' => 'Список задач успешно получен'
+            'data' => TodoResource::collection($paginated),
+            'message' => 'Список задач успешно получен',
+            'meta' => [
+                'current_page' => $paginated->currentPage(),
+                'per_page' => $paginated->perPage(),
+                'total' => $paginated->total(),
+                'last_page' => $paginated->lastPage(),
+                'from' => $paginated->firstItem(),
+                'to' => $paginated->lastItem(),
+            ],
         ]);
     }
 
