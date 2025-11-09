@@ -2,6 +2,9 @@
 
 namespace App\Application\UseCases\Todo\Dto;
 
+use App\Domain\Todo\Enums\Priority;
+use Carbon\CarbonImmutable;
+
 readonly class UpdateTodoParams
 {
     public function __construct(
@@ -9,6 +12,9 @@ readonly class UpdateTodoParams
         public int $userId,
         public ?string $title,
         public ?bool $isCompleted,
+        public ?string $description,
+        public ?Priority $priority,
+        public ?CarbonImmutable $deadline,
     ) {
     }
 }
