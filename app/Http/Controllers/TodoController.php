@@ -2,18 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Application\Queries\Enums\DeadlineValues;
-use App\Application\Queries\Enums\OrderValues;
-use App\Application\Queries\Enums\SortValues;
-use App\Application\Queries\Enums\StatusValues;
 use App\Application\UseCases\Todo\CompleteUpdateTodo;
 use App\Application\UseCases\Todo\CreateTodo;
 use App\Application\UseCases\Todo\DeleteTodo;
 use App\Application\UseCases\Todo\Dto\CompleteUpdateTodoParams;
 use App\Application\UseCases\Todo\Dto\CreateTodoParams;
 use App\Application\UseCases\Todo\Dto\DeleteTodoParams;
+use App\Application\UseCases\Todo\Dto\Factory\GetTodoListParamsFactory;
 use App\Application\UseCases\Todo\Dto\GetTodoParams;
-use App\Application\UseCases\Todo\Dto\GetTodoListParams;
 use App\Application\UseCases\Todo\Dto\UpdateTodoParams;
 use App\Application\UseCases\Todo\Exceptions\NotFoundTodoException;
 use App\Application\UseCases\Todo\GetTodo;
@@ -40,37 +36,10 @@ class TodoController extends Controller
     public function index(
         GetTodoListRequest $request,
         GetTodoList $getTodoList,
+        GetTodoListParamsFactory $getTodoListParamsFactory,
     ): JsonResponse
     {
-        $userId = $request->user()->id;
-
-        $priorityStr = trim($request->priority ?? '');
-
-        $priority = [];
-        if ($priorityStr !== '') {
-            $priority = array_map(fn (string $value): Priority => Priority::from($value), explode(',', $priorityStr));
-        }
-
-        $search = trim($request->search ?? '');
-        if ($search === '') {
-            $search = null;
-        }
-
-        $sorts = $request->sort ?? [];
-        $sorts = array_map(fn (string $value): SortValues => SortValues::from($value), $sorts);
-
-        $orders = $request->order ?? [];
-        $orders = array_map(fn (string $value): OrderValues => OrderValues::from($value), $orders);
-
-        $todoList = $getTodoList->execute(new GetTodoListParams(
-            userId: $userId,
-            status: StatusValues::tryFrom($request->status ?? ''),
-            priority: $priority,
-            deadline: DeadlineValues::tryFrom($request->deadline ?? ''),
-            search: $search,
-            sorts: $sorts,
-            orders: $orders,
-        ));
+        $todoList = $getTodoList->execute($getTodoListParamsFactory->fromRequest($request));
 
         $perPage = $request->per_page ?? self::DEFAULT_PER_PAGE;
         $currentPage = Paginator::resolveCurrentPage();
