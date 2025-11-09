@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Application\Queries\TodoFilterListQueryInterface;
 use App\Domain\Repositories\TodoRepositoryInterface;
 use App\Domain\Repositories\UserRepositoryInterface;
+use App\Infrastructure\Queries\TodoFilterListQuery;
 use App\Infrastructure\Repositories\TodoRepository;
 use App\Infrastructure\Repositories\UserRepository;
 use Carbon\FactoryImmutable;
@@ -21,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ClockInterface::class, FactoryImmutable::class);
         $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
         $this->app->bind(TodoRepositoryInterface::class, TodoRepository::class);
+        $this->app->bind(TodoFilterListQueryInterface::class, TodoFilterListQuery::class);
     }
 
     /**
