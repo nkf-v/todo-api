@@ -6,8 +6,10 @@ use App\Domain\Repositories\TodoRepositoryInterface;
 use App\Domain\Repositories\UserRepositoryInterface;
 use App\Infrastructure\Repositories\TodoRepository;
 use App\Infrastructure\Repositories\UserRepository;
+use Carbon\FactoryImmutable;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\ServiceProvider;
+use Psr\Clock\ClockInterface;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -16,6 +18,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind(ClockInterface::class, FactoryImmutable::class);
         $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
         $this->app->bind(TodoRepositoryInterface::class, TodoRepository::class);
     }
