@@ -57,17 +57,14 @@ class AuthController extends Controller
             throw new ValidationException($validator);
         }
 
-        // TODO вынести в отдельный класс
         if (!Auth::attempt($request->only('email', 'password'))) {
-            throw new UnauthorizedHttpException('');
+            throw new UnauthorizedHttpException('Не верно веденные E-mail или пароль');
         }
 
-        // TODO перенести в репозиторий
         $user = User::query()
             ->where('email', $request->email)
             ->firstOrFail();
 
-        // TODO перенести в enum или в конфиг
         $token = $user->createToken('auth_token');
 
         return response()->json([
