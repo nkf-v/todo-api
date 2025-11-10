@@ -19,8 +19,8 @@ class StoreTodoRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'description' => ['string', 'max:1000', 'nullable'],
             'is_completed' => ['boolean'],
-            'deadline' => ['date'],
-            'priority' => [Rule::enum(Priority::class)],
+            'deadline' => ['date', 'nullable'],
+            'priority' => [Rule::enum(Priority::class), 'nullable'],
         ];
     }
 }
