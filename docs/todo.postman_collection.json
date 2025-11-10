@@ -1,0 +1,1281 @@
+{
+    "info": {
+        "_postman_id": "619df577-563c-4c7c-b98d-6477317f7850",
+        "name": "todo",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "_exporter_id": "6865149"
+    },
+    "item": [
+        {
+            "name": "todo",
+            "item": [
+                {
+                    "name": "list",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{api}}/todos",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "todos"
+                            ],
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "completed",
+                                    "description": "completed | pending",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "priority",
+                                    "value": "medium,high",
+                                    "description": "low | medium | high",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "XDEBUG_SESSION_START",
+                                    "value": "PHPSTORM",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "deadline",
+                                    "value": "overdue",
+                                    "description": "overdue | upcoming",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "sort[]",
+                                    "value": "priority",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "order[]",
+                                    "value": "asc",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "5",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "4",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "list",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{api}}/todos",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "todos"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "status",
+                                            "value": "completed",
+                                            "description": "completed | pending",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "priority",
+                                            "value": "medium,high",
+                                            "description": "low | medium | high",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "search",
+                                            "value": "",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "XDEBUG_SESSION_START",
+                                            "value": "PHPSTORM",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "deadline",
+                                            "value": "overdue",
+                                            "description": "overdue | upcoming",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "sort[]",
+                                            "value": "priority",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "order[]",
+                                            "value": "asc",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "per_page",
+                                            "value": "5",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "page",
+                                            "value": "4",
+                                            "disabled": true
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 01:27:14 GMT"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"data\": [\n        {\n            \"id\": 4,\n            \"title\": \"Test task\",\n            \"description\": null,\n            \"priority\": \"medium\",\n            \"deadline\": null,\n            \"is_completed\": true,\n            \"created_at\": \"2025-11-10T01:27:09.000000Z\",\n            \"updated_at\": \"2025-11-10T01:27:09.000000Z\"\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Test task\",\n            \"description\": null,\n            \"priority\": \"medium\",\n            \"deadline\": \"2025-11-11 10:00:10\",\n            \"is_completed\": true,\n            \"created_at\": \"2025-11-10T01:27:04.000000Z\",\n            \"updated_at\": \"2025-11-10T01:27:04.000000Z\"\n        },\n        {\n            \"id\": 2,\n            \"title\": \"Test task\",\n            \"description\": \"test description\",\n            \"priority\": \"medium\",\n            \"deadline\": \"2025-11-11 10:00:10\",\n            \"is_completed\": true,\n            \"created_at\": \"2025-11-10T01:26:59.000000Z\",\n            \"updated_at\": \"2025-11-10T01:26:59.000000Z\"\n        },\n        {\n            \"id\": 1,\n            \"title\": \"Test task\",\n            \"description\": \"test description\",\n            \"priority\": \"low\",\n            \"deadline\": \"2025-11-11 10:00:10\",\n            \"is_completed\": true,\n            \"created_at\": \"2025-11-10T01:25:55.000000Z\",\n            \"updated_at\": \"2025-11-10T01:25:55.000000Z\"\n        }\n    ],\n    \"message\": \"Список задач успешно получен\",\n    \"meta\": {\n        \"current_page\": 1,\n        \"per_page\": 15,\n        \"total\": 4,\n        \"last_page\": 1,\n        \"from\": 1,\n        \"to\": 4\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "export",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{api}}/todos/export?format=csv",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "todos",
+                                "export"
+                            ],
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "completed",
+                                    "description": "completed | pending",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "priority",
+                                    "value": "medium,high",
+                                    "description": "low | medium | high",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "deadline",
+                                    "value": "overdue",
+                                    "description": "overdue | upcoming",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "format",
+                                    "value": "csv",
+                                    "description": "json | csv"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "export",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{api}}/todos/export?format=csv",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "todos",
+                                        "export"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "status",
+                                            "value": "completed",
+                                            "description": "completed | pending",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "priority",
+                                            "value": "medium,high",
+                                            "description": "low | medium | high",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "search",
+                                            "value": "",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "deadline",
+                                            "value": "overdue",
+                                            "description": "overdue | upcoming",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "format",
+                                            "value": "csv",
+                                            "description": "json | csv"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "text/csv; charset=UTF-8"
+                                },
+                                {
+                                    "key": "Content-Disposition",
+                                    "value": "attachment; filename=\"todos-1762738499.csv\""
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 01:34:59 GMT"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "4,1,\"Test task\",1,2025-11-10T01:27:09.000000Z,2025-11-10T01:34:35.000000Z,high,\"2024-10-10 10:00:00\",\"test desc test\"\n3,1,\"Test task\",1,2025-11-10T01:27:04.000000Z,2025-11-10T01:27:04.000000Z,medium,\"2025-11-11 10:00:10\",\n1,1,\"Test task\",1,2025-11-10T01:25:55.000000Z,2025-11-10T01:25:55.000000Z,low,\"2025-11-11 10:00:10\",\"test description\"\n"
+                        }
+                    ]
+                },
+                {
+                    "name": "stats",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{api}}/todos/stats",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "todos",
+                                "stats"
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "stats",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{api}}/todos/stats",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "todos",
+                                        "stats"
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 01:35:06 GMT"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"data\": {\n        \"total\": 3,\n        \"completed\": 3,\n        \"pending\": 0,\n        \"overdue\": 1,\n        \"by_priority\": {\n            \"high\": 1,\n            \"medium\": 1,\n            \"low\": 1\n        }\n    },\n    \"message\": \"Статистика по задачам успешно получена\"\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "overdue",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{api}}/todos/overdue",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "todos",
+                                "overdue"
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "overdue",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{api}}/todos/overdue",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "todos",
+                                        "overdue"
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 01:35:10 GMT"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"data\": [\n        {\n            \"id\": 4,\n            \"title\": \"Test task\",\n            \"description\": \"test desc test\",\n            \"priority\": \"high\",\n            \"deadline\": \"2024-10-10 10:00:00\",\n            \"is_completed\": true,\n            \"created_at\": \"2025-11-10T01:27:09.000000Z\",\n            \"updated_at\": \"2025-11-10T01:34:35.000000Z\"\n        }\n    ],\n    \"message\": \"Список просроченных задач успешно получен\"\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "show",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{api}}/todos/:id",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "todos",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "3"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "show",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{api}}/todos/:id",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "todos",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "3"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 01:35:17 GMT"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"data\": {\n        \"id\": 3,\n        \"title\": \"Test task\",\n        \"description\": null,\n        \"priority\": \"medium\",\n        \"deadline\": \"2025-11-11 10:00:10\",\n        \"is_completed\": true,\n        \"created_at\": \"2025-11-10T01:27:04.000000Z\",\n        \"updated_at\": \"2025-11-10T01:27:04.000000Z\"\n    },\n    \"message\": \"Задача успешно получена\"\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "store",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"Test task\",\n    \"is_completed\": true,\n    \"deadline\": null,\n    \"priority\": null,\n    \"description\": null\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{api}}/todos",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "todos"
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "store",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"title\": \"Test task\",\n    \"is_completed\": true,\n    \"deadline\": null,\n    \"priority\": null,\n    \"description\": null\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{api}}/todos",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "todos"
+                                    ]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 01:27:09 GMT"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"data\": {\n        \"id\": 4,\n        \"title\": \"Test task\",\n        \"description\": null,\n        \"priority\": \"medium\",\n        \"deadline\": null,\n        \"is_completed\": true,\n        \"created_at\": \"2025-11-10T01:27:09.000000Z\",\n        \"updated_at\": \"2025-11-10T01:27:09.000000Z\"\n    },\n    \"message\": \"Задача успешно создана\"\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "complete update",
+                    "request": {
+                        "method": "PUT",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"Test task\",\n    \"is_completed\": true,\n    \"deadline\": \"2025-11-11 10:10:10\",\n    \"priority\": \"medium\",\n    \"description\": \"test desc test\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{api}}/todos/:id",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "todos",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "4"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "complete update",
+                            "originalRequest": {
+                                "method": "PUT",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"title\": \"Test task\",\n    \"is_completed\": true,\n    \"deadline\": \"2025-11-11 10:10:10\",\n    \"priority\": \"medium\",\n    \"description\": \"test desc test\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{api}}/todos/:id",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "todos",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "4"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 01:33:59 GMT"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"data\": {\n        \"id\": 4,\n        \"title\": \"Test task\",\n        \"description\": \"test desc test\",\n        \"priority\": \"medium\",\n        \"deadline\": \"2025-11-11T10:10:10.000000Z\",\n        \"is_completed\": true,\n        \"created_at\": \"2025-11-10T01:27:09.000000Z\",\n        \"updated_at\": \"2025-11-10T01:33:59.000000Z\"\n    },\n    \"message\": \"Задача успешно изменена\"\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "udpate",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"priority\": \"high\",\n    \"deadline\": \"2024-10-10 10:00:00\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{api}}/todos/:id",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "todos",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "4"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "udpate",
+                            "originalRequest": {
+                                "method": "PATCH",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"priority\": \"high\",\n    \"deadline\": \"2024-10-10 10:00:00\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{api}}/todos/:id",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "todos",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "4"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 01:34:35 GMT"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"data\": {\n        \"id\": 4,\n        \"title\": \"Test task\",\n        \"description\": \"test desc test\",\n        \"priority\": \"high\",\n        \"deadline\": \"2024-10-10T10:00:00.000000Z\",\n        \"is_completed\": true,\n        \"created_at\": \"2025-11-10T01:27:09.000000Z\",\n        \"updated_at\": \"2025-11-10T01:34:35.000000Z\"\n    },\n    \"message\": \"Задача успешно изменена\"\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "delete",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{api}}/todos/:id",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "todos",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "2"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "delete",
+                            "originalRequest": {
+                                "method": "DELETE",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{api}}/todos/:id",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "todos",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "2"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 01:34:45 GMT"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"data\": null,\n    \"message\": \"Задача успешно удалена\"\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "auth",
+            "item": [
+                {
+                    "name": "register",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"example@email.com\",\n    \"password\": \"qwerty\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{api}}/register",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "register"
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "register",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"email\": \"example@email.com\",\n    \"password\": \"qwerty\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{api}}/register",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "register"
+                                    ]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 00:43:35 GMT"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"message\": \"Регистрация прошла успешно\",\n    \"token_type\": \"Bearer\",\n    \"token\": \"1|wHAHAwrmx2mVXKp8lI3xj47jZiuXTOPGv90FeSy260a3ea0e\",\n    \"user\": {\n        \"id\": 1,\n        \"email\": \"example@email.com\"\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "login",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"example@email.com\",\n    \"password\": \"qwerty\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{api}}/login?XDEBUG_SESSION_START=PHPSTORM",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "login"
+                            ],
+                            "query": [
+                                {
+                                    "key": "XDEBUG_SESSION_START",
+                                    "value": "PHPSTORM"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "login",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"email\": \"example@email.com\",\n    \"password\": \"qwerty\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{api}}/login",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "login"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "XDEBUG_SESSION_START",
+                                            "value": "PHPSTORM",
+                                            "disabled": true
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Set-Cookie",
+                                    "value": "XDEBUG_SESSION=PHPSTORM; path=/; SameSite=Lax"
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 00:45:52 GMT"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [
+                                {
+                                    "expires": "Invalid Date",
+                                    "domain": "",
+                                    "path": ""
+                                }
+                            ],
+                            "body": "{\n    \"message\": \"Вход успешно выполнен\",\n    \"user\": {\n        \"id\": 1,\n        \"email\": \"example@email.com\"\n    },\n    \"token\": \"3|FduFrDEY3gO4F2zJXFLTS8TfdeiScBpxHzuLs9LI68d2b99f\",\n    \"token_type\": \"Bearer\"\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "logout",
+                    "request": {
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "3|FduFrDEY3gO4F2zJXFLTS8TfdeiScBpxHzuLs9LI68d2b99f",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "",
+                                "value": "",
+                                "type": "text",
+                                "disabled": true
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{api}}/logout",
+                            "host": [
+                                "{{api}}"
+                            ],
+                            "path": [
+                                "logout"
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "logout",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "",
+                                        "value": "",
+                                        "type": "text",
+                                        "disabled": true
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{api}}/logout",
+                                    "host": [
+                                        "{{api}}"
+                                    ],
+                                    "path": [
+                                        "logout"
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "",
+                            "header": [
+                                {
+                                    "key": "Host",
+                                    "value": "localhost"
+                                },
+                                {
+                                    "key": "Connection",
+                                    "value": "close"
+                                },
+                                {
+                                    "key": "X-Powered-By",
+                                    "value": "PHP/8.4.14"
+                                },
+                                {
+                                    "key": "Cache-Control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "Mon, 10 Nov 2025 00:49:30 GMT"
+                                },
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                },
+                                {
+                                    "key": "Access-Control-Allow-Origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"message\": \"Вы успешно разлогинись\"\n}"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                    ""
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "token",
+            "value": ""
+        },
+        {
+            "key": "domain",
+            "value": "localhost"
+        },
+        {
+            "key": "url",
+            "value": "http://{{domain}}"
+        },
+        {
+            "key": "api",
+            "value": "{{url}}/api"
+        }
+    ]
+}

@@ -1,59 +1,129 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TODO API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+API сервис для работы с задачами.
 
-## About Laravel
+# Установка и запуск
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Окружение
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.4
+- PostgreSQL 18
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Настройка окружения
 
-## Learning Laravel
+Устанавливаем PHP и Composer если нет в системе
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Mac
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```shell
+/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.4)"
+```
 
-## Laravel Sponsors
+### Linux
+```shell
+/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.4)"
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Устанавливаем зависимости и настраиваем `.env`
 
-### Premium Partners
+```shell
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
 
-## Contributing
+### Docker
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Можно поднять сервис с БД через Docker. Тогда не придется прописывать креды в `.env`.
 
-## Code of Conduct
+```shell
+./vendor/bin/sail up -d
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Локальный запуск
 
-## Security Vulnerabilities
+```shell
+php artisan server
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Накатывание миграций
 
-## License
+```shell
+php artisan migrate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Аутентификация
+
+Для получения токена пройти регистрацию. При регистрации цказать E-mail и пароль. Сразу после нее быдет выдан токен для выполнения запросов в API
+
+Если у вы уже зарегестрированы, то можно залогироваться с уже имеющимеся E-mail и пароль.
+
+При выходе из системы токен будет недействителен.
+
+**Формат токена** `id|hash_token`
+
+- `id` - ID токена в БД
+- `hash_token` - Hash токена в БД
+
+При сравнении сервис по ID берет токен из БД и сравнивает его hash с тем что пришел в запросе если все совпдает, то запрос прошел авторизацию
+
+**Пример токена** `1|wHAHAwrmx2mVXKp8lI3xj47jZiuXTOPGv90FeSy260a3ea0e`
+
+## Получение токена
+
+### При регистрации
+
+Запрос
+```shell
+curl --location 'http://localhost/api/register' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+"email": "example@email.com",
+"password": "qwerty"
+}'
+```
+
+Ответ
+```json
+{
+    "message": "Регистрация прошла успешно",
+    "token_type": "Bearer",
+    "token": "1|wHAHAwrmx2mVXKp8lI3xj47jZiuXTOPGv90FeSy260a3ea0e",
+    "user": {
+        "id": 1,
+        "email": "example@email.com"
+    }
+}
+```
+
+### При аутентификации
+
+Запрос
+```shell
+curl --location 'http://localhost/api/login?XDEBUG_SESSION_START=PHPSTORM' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email": "example@email.com",
+    "password": "qwerty"
+}'
+```
+
+Ответ
+```json
+{
+    "message": "Вход успешно выполнен",
+    "user": {
+        "id": 1,
+        "email": "example@email.com"
+    },
+    "token": "3|FduFrDEY3gO4F2zJXFLTS8TfdeiScBpxHzuLs9LI68d2b99f",
+    "token_type": "Bearer"
+}
+```
+
+# Endpoints
+
+Вся информацию по имеющемся ЕП находится в [коллекции Postman](docs/todo.postman_collection.json).
+
+Перд использованием необходимо в Variables указать token выданный после авторизации и по необходимости поменять domain
