@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -38,12 +39,22 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
+        $exceptions->render(function (AuthenticationException $exception, Request $request) {
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'data' => null,
+                    'message' => 'Неавторизован',
+                ], Response::HTTP_UNAUTHORIZED);
+            }
+        });
+
         $exceptions->render(function (Throwable $exception, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([
                     'data' => null,
                     'message' => 'Ошибка на стороне сервиса',
                     'exception' => [
+                        'class' => get_class($exception),
                         'message' => $exception->getMessage(),
                         'code' => $exception->getCode(),
                         'file' => $exception->getFile(),
